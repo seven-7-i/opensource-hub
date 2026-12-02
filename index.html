@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="OpenSource Hub：发现 GitHub 上的 IPA、APK、桌面软件和 AI 开源项目。">
+<title>OpenSource Hub｜全球开源项目库</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--line:#293a55;--text:#eef4ff;--muted:#9eb0ca;--accent:#7cafff;--green:#65d6a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172943 0,#0b1220 52%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+a{color:var(--accent);text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:22px 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:34px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#7cafff,#75e0b1);display:grid;place-items:center;color:#081321;font-size:20px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:12px}
+.hero{text-align:center;margin:20px auto 26px;max-width:760px}.hero h1{font-size:clamp(30px,6vw,48px);margin:0 0 12px;letter-spacing:-1.5px}.hero p{color:var(--muted);line-height:1.7;margin:0}
+.searchbox{display:flex;gap:8px;margin:24px auto 14px;max-width:760px}.searchbox input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;color:var(--text);font-size:16px;outline:none}.searchbox input:focus{border-color:var(--accent)}button{border:0;border-radius:12px;padding:0 18px;background:var(--accent);color:#071321;font-weight:750;font-size:15px;cursor:pointer;min-height:48px}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:5px 1px 14px;scrollbar-width:none}.categories button{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:10px 14px;min-height:40px}.categories button.active{background:#213c60;border-color:#6fa8ff;color:white}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 15px;color:var(--muted);font-size:13px}.toolbar select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:linear-gradient(160deg,#16243a,#111b2d);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;display:flex;flex-direction:column;gap:10px}.card h3{font-size:16px;margin:0;overflow-wrap:anywhere}.desc{color:var(--muted);font-size:13px;line-height:1.55;min-height:40px;overflow-wrap:anywhere}.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 8px;color:#c6d8f4;font-size:11px}.actions{display:flex;gap:8px;margin-top:auto;padding-top:4px}.actions a{flex:1;text-align:center;border-radius:9px;padding:10px 7px;background:#203c60;font-size:12px;font-weight:700}.actions a.secondary{background:#202c40;color:#c7d5e9}
+.status{text-align:center;padding:34px 15px;color:var(--muted);line-height:1.7;background:#111b2d;border:1px dashed var(--line);border-radius:14px;grid-column:1/-1}.foot{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px;line-height:1.7}.foot strong{color:#dce8f9}.pages{display:flex;justify-content:center;gap:10px;margin:22px 0}.pages button{padding:0 16px;min-height:40px;background:var(--panel2);color:var(--text);border:1px solid var(--line)}.pages button:disabled{opacity:.4}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:16px 12px 40px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.hero{margin-top:10px}.searchbox button{padding:0 13px}.pill{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><div class="logo">⌘</div><span>OpenSource Hub</span></div><span class="pill">免费 · 开源 · 全球</span></header>
+<section class="hero">
+<h1>发现值得收藏的开源项目</h1>
+<p>从 GitHub 搜索 IPA、APK、电脑软件与 AI 工具。浏览项目源码、版本发布和官方安装包。</p>
+<div class="searchbox"><input id="q" type="search" placeholder="搜索项目，例如：music player、AI、ipa…" autocomplete="off"><button id="searchBtn">搜索</button></div>
+</section>
+<nav class="categories" id="categories">
+<button class="active" data-cat="all">🌐 全部项目</button><button data-cat="ipa">📱 iOS / IPA</button><button data-cat="apk">🤖 Android / APK</button><button data-cat="desktop">💻 电脑软件</button><button data-cat="ai">🧠 AI 工具</button><button data-cat="dev">🛠 开发工具</button>
+</nav>
+<div class="toolbar"><span id="summary">精选开源项目 · 通过 GitHub 实时搜索</span><select id="sort"><option value="stars">按 Stars 排序</option><option value="updated">最近更新</option><option value="forks">按 Forks 排序</option></select></div>
+<main class="grid" id="results"><div class="status">正在连接 GitHub，加载精选项目…</div></main>
+<div class="pages"><button id="prev" disabled>上一页</button><span id="pageLabel" style="align-self:center;color:var(--muted);font-size:13px">第 1 页</span><button id="next" disabled>下一页</button></div>
+<footer class="foot"><strong>下载与安全提示</strong><br>本网站只索引公开 GitHub 仓库，不托管、不修改任何安装包。IPA / APK 是否存在取决于项目作者是否发布 Release。安装前请检查项目来源、许可证、版本和文件校验信息。iOS 安装包不代表可直接侧载安装，可能需要签名或开发者账号。<br><br>数据来自 GitHub REST API。未登录搜索有速率限制；遇到限流时请稍后重试。项目名称、说明、Stars 和更新时间以 GitHub 为准。<br><span>© OpenSource Hub · Independent community index</span></footer>
+</div>
+<script>
+const presets={
+ all:'',
+ ipa:'(ios OR iphone OR ipad) in:name,description,readme',
+ apk:'(android OR apk) in:name,description,readme',
+ desktop:'(windows OR macos OR linux OR desktop) in:name,description,readme',
+ ai:'(AI OR LLM OR machine-learning OR artificial-intelligence) in:name,description,readme',
+ dev:'(developer OR cli OR sdk OR framework) in:name,description,readme'
+};
+let category='all',page=1,lastQuery='',busy=false;
+const $=id=>document.getElementById(id);
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function queryString(){
+ const term=$('q').value.trim();
+ const base=presets[category];
+ if(!term)return base||'stars:>100';
+ return (term+' '+(base||'')).trim();
+}
+function card(r){
+ const license=r.license?.spdx_id||'许可证未标注';
+ const desc=r.description||'暂无项目简介';
+ const rel=`https://github.com/${r.full_name}/releases`;
+ const latest=`https://github.com/${r.full_name}/releases/latest`;
+ return `<article class="card"><div><span class="tag">${esc(r.language||'多语言')}</span> <span class="tag">${esc(license)}</span></div><h3>${esc(r.full_name)}</h3><div class="desc">${esc(desc)}</div><div class="meta"><span>★ ${Number(r.stargazers_count||0).toLocaleString()}</span><span>⑂ ${Number(r.forks_count||0).toLocaleString()}</span><span>更新 ${new Date(r.updated_at).toLocaleDateString('zh-CN')}</span></div><div class="actions"><a href="${esc(r.html_url)}" target="_blank" rel="noopener">项目源码</a><a class="secondary" href="${latest}" target="_blank" rel="noopener">最新发布</a></div></article>`;
+}
+async function load(){
+ if(busy)return;busy=true;
+ const q=queryString(),sort=$('sort').value;
+ lastQuery=q;$('results').innerHTML='<div class="status">正在 GitHub 搜索，请稍候…</div>';
+ $('summary').textContent='正在搜索公开仓库…';
+ try{
+  const url=`https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=${sort}&order=desc&per_page=12&page=${page}`;
+  const res=await fetch(url,{headers:{Accept:'application/vnd.github+json'}});
+  if(res.status===403||res.status===429)throw new Error('GitHub 搜索接口暂时达到访问限额。请稍后再试。');
+  if(!res.ok)throw new Error('GitHub 返回错误：'+res.status);
+  const data=await res.json();
+  $('summary').textContent=`找到约 ${Number(data.total_count||0).toLocaleString()} 个相关仓库 · 当前显示 ${data.items.length} 个`;
+  $('results').innerHTML=data.items.length?data.items.map(card).join(''):'<div class="status">没有找到结果。试试更短的关键词，或切换分类。</div>';
+  $('pageLabel').textContent=`第 ${page} 页`;
+  $('prev').disabled=page<=1;
+  $('next').disabled=data.items.length<12||page*12>=data.total_count;
+ }catch(e){
+  $('results').innerHTML=`<div class="status">${esc(e.message)}<br><br>你也可以直接访问 <a href="https://github.com/search?q=${encodeURIComponent(q)}&type=repositories" target="_blank" rel="noopener">GitHub 搜索结果</a>。</div>`;
+  $('summary').textContent='搜索暂不可用';
+  $('prev').disabled=page<=1;$('next').disabled=true;
+ }finally{busy=false;}
+}
+$('categories').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-cat]');if(!b)return;
+ category=b.dataset.cat;page=1;
+ document.querySelectorAll('.categories button').forEach(x=>x.classList.toggle('active',x===b));
+ load();
+});
+$('searchBtn').addEventListener('click',()=>{page=1;load()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){page=1;load()}});
+$('sort').addEventListener('change',()=>{page=1;load()});
+$('prev').addEventListener('click',()=>{if(page>1){page--;load();window.scrollTo({top:0,behavior:'smooth'})}});
+$('next').addEventListener('click',()=>{page++;load();window.scrollTo({top:0,behavior:'smooth'})});
+load();
+</script>
+</body>
+</html>
